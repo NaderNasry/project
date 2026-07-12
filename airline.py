@@ -11,8 +11,11 @@ st.text("This project detects and expects price of tickets")
 
 stop = st.number_input("Stop: ", min_value=0, max_value=10)
 type = st.radio("Type: ", ["economy", "business"])
-day = st.number_input("Day: ", min_value=0, max_value=31)
-month = st.number_input("Month: ", min_value=0, max_value=12)
+
+month = st.selectbox("Select a month:", ['1', '2', '3','4','5','6','7','8','9','10','11','12'])
+
+day = st.selectbox("Select a day:" , ['1', '2', '3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21',
+             '22','23','24','25','26','27','28','29','30','31'])
 
 airline = st.radio("Airline: ", ["Vistara", "Air India","Indigo","GO FIRST","AirAsia","SpiceJet"])
 
@@ -66,13 +69,10 @@ if st.button("Predict Price"):
 
     X = pd.DataFrame([input_data])
 
-    st.write(X)
 
     X = scaler.transform(X)
 
     y_pred = model.predict(X)
-
-    st.write(y_pred)
 
     if y_pred[0] == 0:
         st.write("Cheap")
